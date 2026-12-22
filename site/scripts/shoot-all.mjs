@@ -19,7 +19,7 @@ const pages = [
 for (const [name, file] of pages.filter(([n]) => n.includes(only))) {
   for (const w of [390, 1440]) {
     const h = w === 390 ? '844' : '900';
-    const out = execFileSync('node', [kit + '/scripts/shoot.mjs', '--url', `${dist}/${file}`, '--root', dist, '--w', String(w), '--h', h,
+    const out = execFileSync(process.execPath, [kit + '/scripts/shoot.mjs', '--url', `${dist}/${file}`, '--root', dist, '--w', String(w), '--h', h,
       '--out', `${site}shots/${name}-${w}.png`, '--profile', site + '.taste-skill/chrome-check', '--tiles', `${site}.taste-skill/tiles-${name}-${w}`],
       { encoding: 'utf8', timeout: 600000 });
     console.log(out.trim().split('\n').join(' | '));

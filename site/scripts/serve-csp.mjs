@@ -2,7 +2,7 @@
 // Content-Security-Policy in a real browser before uploading. Usage: node scripts/serve-csp.mjs [port]
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
-import { join, extname, normalize } from 'node:path';
+import { join, extname, normalize, relative, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -21,11 +21,14 @@ const port = Number(process.argv[2] || 4331);
 createServer((req, res) => {
   const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   let f = normalize(join(root, p));
-  if (!f.startsWith(normalize(root))) { res.writeHead(403); return res.end(); }
+  // only paths inside dist/ (a sibling folder like dist-old/ must not pass a plain prefix test)
+  const rel = relative(root, f);
+  if (rel.startsWith('..') || isAbsolute(rel)) { res.writeHead(403); return res.end(); }
   // hidden files are refused, as on IONOS (FilesMatch "^\.")
   if (/[\\/]\.[^\\/]+$/.test(f)) { f = join(root, '404.html'); res.writeHead(403, { ...headers, 'Content-Type': types['.html'] }); return res.end(readFileSync(f)); }
   if (existsSync(f) && statSync(f).isDirectory()) {
-    if (!p.endsWith('/')) { res.writeHead(301, { Location: p + '/' }); return res.end(); }
+    // redirect target built from the checked path inside dist/, never from the raw request
+    if (!p.endsWith('/')) { res.writeHead(301, { Location: '/' + rel.split(sep).join('/') + '/' }); return res.end(); }
     f = join(f, 'index.html');
   }
   const ok = existsSync(f);

@@ -50,7 +50,7 @@ for (const page of pages) {
     if (p && hash && p.endsWith('.html') && !idsOf(readFileSync(p, 'utf8')).has(hash)) fail(`${r}: ${url} anchor missing on target`);
   }
   if (!r.startsWith('404')) {
-    const langs = [...html.matchAll(/rel="alternate" hreflang="([^"]+)"/g)].map((m) => m[1]).sort().join(',');
+    const langs = [...html.matchAll(/rel="alternate" hreflang="([^"]+)"/g)].map((m) => m[1]).sort((a, b) => a.localeCompare(b)).join(',');
     if (langs !== 'de,en,x-default') fail(`${r}: hreflang ${langs}`);
     if (!/<link rel="canonical" href="https:\/\/tokenspaire\.de\//.test(html)) fail(`${r}: no canonical`);
   }
@@ -70,7 +70,7 @@ for (const f of files.filter((x) => /\.(css|js|mjs)$/.test(x))) {
   const r = rel(f);
   for (const m of src.matchAll(/url\(\s*['"]?(https?:[^'")]+)/g)) fail(`${r}: css url ${m[1]}`);
   for (const m of src.matchAll(/@import\s+(?:url\()?['"]?(https?:[^'")\s]+)/g)) fail(`${r}: @import ${m[1]}`);
-  for (const m of src.matchAll(/(?:import\s*\(|from\s+|fetch\s*\(|new\s+URL\s*\()\s*['"`](https?:[^'"`]+)/g)) fail(`${r}: js loads ${m[1]}`);
+  for (const m of src.matchAll(/(?:import\s*\(|from\s|fetch\s*\(|new\s+URL\s*\()\s*['"`](https?:[^'"`]+)/g)) fail(`${r}: js loads ${m[1]}`);
   const left = [...src.matchAll(/https?:\/\/[^\s'"`)<>]+/g)].map((m) => m[0]);
   if (left.length) console.log('note', r, 'mentions', [...new Set(left)].slice(0, 4).join(' '), '(text only, checked: no load)');
 }

@@ -19,7 +19,7 @@ const TEL = `<a href="tel:${PHONE.replace(/ /g, '')}">${PHONE}</a>`;
 /** "AI" in the product names always stands out (gradient fill, the ink stays for screen readers). */
 export function brand(s: string): string {
   // only in text, never inside a tag (a link's href to github.com/backsAIde stays whole)
-  return s.split(/(<[^>]*>)/).map((part) => part.startsWith('<') ? part
+  return s.split(/(<[^<>]*>)/).map((part) => part.startsWith('<') ? part
     : part.replace(/tokenspAIre/g, 'tokensp<span class="ai">AI</span>re').replace(/backsAIde/g, 'backs<span class="ai">AI</span>de')).join('');
 }
 
@@ -58,7 +58,7 @@ export interface Dict {
     runsH2: string; runsHead: string; runsStat: string; runsAction: string; runs: Run[]; tokensUnit: string; base: string; restored: string; honestHead: string; honest: string[];
   };
   install: {
-    h2: string; muted: string; terminal: string; copy: string; copied: string; inside: string; then: string;
+    h2: string; muted: string; terminal: string; copy: string; copied: string; inside: string; after: string;
     reqHead: string; reqs: Row[]; claudeHead: string; claudeText: string; manualHead: string; manual: string;
     handbook: string; handbookDe: string; handbookEn: string; outLabel: string; out: string[];
   };
@@ -174,7 +174,7 @@ const de: Dict = {
     h2: 'In zwei Befehlen installiert.', muted: 'Als Plugin für Claude Code, im Terminal.',
     terminal: 'Terminal', copy: 'Befehle kopieren', copied: 'Kopiert',
     inside: '# oder direkt in Claude Code:',
-    then: 'Danach eine neue Sitzung starten und schreiben: „tokenspAIre: analyse“. Die Analyse liest nur, sie ändert nichts.',
+    after: 'Danach eine neue Sitzung starten und schreiben: „tokenspAIre: analyse“. Die Analyse liest nur, sie ändert nichts.',
     reqHead: 'Voraussetzungen für das Plugin',
     reqs: [
       { name: 'Claude Code', detail: '2.1.271 oder neuer' },
@@ -363,7 +363,7 @@ const en: Dict = {
     h2: 'Installed with two commands.', muted: 'As a plugin for Claude Code, in your terminal.',
     terminal: 'Terminal', copy: 'Copy commands', copied: 'Copied',
     inside: '# or right inside Claude Code:',
-    then: 'Then start a new session and write “tokenspAIre: analyse”. The analysis only reads.',
+    after: 'Then start a new session and write “tokenspAIre: analyse”. The analysis only reads.',
     reqHead: 'Requirements for the plugin',
     reqs: [
       { name: 'Claude Code', detail: '2.1.271 or newer' },

@@ -229,7 +229,7 @@ const ownFirst = t.lang === 'de' ? [[handbookDe, t.install.handbookDe, 'de'], [h
     </div>
     <div class="grid grid--top fill">
       <div class="span-6 stack-5">
-        <p set:html={brand(t.install.then.replace(/„tokenspAIre: analyse“|“tokenspAIre: analyse”/, (m) => `<code class="inline-code">${m.slice(1, -1)}</code>`))}></p>
+        <p set:html={brand(t.install.after.replace(/„tokenspAIre: analyse“|“tokenspAIre: analyse”/, (m) => `<code class="inline-code">${m.slice(1, -1)}</code>`))}></p>
         <div class="stack-2">
           <h3>{t.install.reqHead}</h3>
           <ul class="rows rows--spec">{t.install.reqs.map((r) => <li><span class="rows__name">{r.name}</span><span class="rows__value">{r.detail}</span></li>)}</ul>
