@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.180
+Jeder einzelne Schritt in Claude Code kostet Tokens.
+
+2
+00:00:04.420 --> 00:00:06.460
+Noch bevor du überhaupt etwas fragst.
+
+3
+00:00:07.880 --> 00:00:11.100
+An unserem Arbeitsplatz waren es 88.000 Tokens.
+
+4
+00:00:12.500 --> 00:00:18.900
+Bei jedem Schritt. Diese Grundlast besteht aus den Werkzeuglisten deiner Konnektoren,
+
+5
+00:00:19.140 --> 00:00:21.280
+der Liste aller Skills und deinen Regeln.
+
+6
+00:00:22.840 --> 00:00:25.920
+Claude Code liest sie bei jedem Werkzeugaufruf neu.
+
+7
+00:00:27.060 --> 00:00:28.540
+Vieles davon benutzt du nie.
+
+8
+00:00:29.860 --> 00:00:31.880
+Es kostet trotzdem jedes Mal.
+
+9
+00:00:34.420 --> 00:00:39.520
+Der übliche Rat lautet, Konnektoren löschen, Skills ausmisten, Regeln kürzen.
+
+10
+00:00:40.980 --> 00:00:42.280
+Das spart vielleicht etwas.
+
+11
+00:00:43.520 --> 00:00:46.920
+Aber du verlierst Dinge und ob es wirklich etwas gebracht hat, weißt du nicht.
+
+12
+00:00:48.760 --> 00:00:51.140
+Genau hier geht tokenspAIre einen anderen Weg.
+
+13
+00:00:53.460 --> 00:00:54.100
+Erstens.
+
+14
+00:00:54.920 --> 00:00:55.520
+Es misst.
+
+15
+00:00:55.940 --> 00:01:00.740
+Die Grundlast wird mit einem echten, kurzen Lauf von Claude Code genau gemessen, nicht geschätzt.
+
+16
+00:01:02.480 --> 00:01:03.120
+Zweitens.
+
+17
+00:01:04.060 --> 00:01:04.740
+Es löscht nichts.
+
+18
+00:01:05.360 --> 00:01:10.380
+Ungenutzte Konnektoren werden nur in dem einen Ordner ausgeschaltet, Einstellungen nur angepasst.
+
+19
+00:01:12.180 --> 00:01:12.840
+Drittens.
+
+20
+00:01:13.560 --> 00:01:16.960
+Vor jeder Änderung macht es eine Bestandsaufnahme mit Sicherung.
+
+21
+00:01:17.640 --> 00:01:20.120
+Und alles lässt sich mit einem Befehl zurücknehmen.
+
+22
+00:01:21.240 --> 00:01:21.900
+Viertens.
+
+23
+00:01:22.700 --> 00:01:23.500
+Es belegt das.
+
+24
+00:01:24.120 --> 00:01:28.680
+Ein Vorher-nachher-Vergleich aus deinen eigenen Sitzungen zeigt, was wirklich gespart wurde.
+
+25
+00:01:30.880 --> 00:01:32.220
+So sieht das aus.
+
+26
+00:01:33.460 --> 00:01:36.620
+Du schreibst tokenspAIre Analyse.
+
+27
+00:01:37.220 --> 00:01:40.480
+Es misst und macht Vorschläge, ohne etwas zu verändern.
+
+28
+00:01:41.560 --> 00:01:44.640
+Gefallen dir die Vorschläge, schreibst du, sparen.
+
+29
+00:01:45.860 --> 00:01:49.840
+Es misst vorher, sichert, ändert und misst danach noch einmal.
+
+30
+00:01:52.240 --> 00:01:58.900
+An unserem Arbeitsplatz sank die Grundlast von 88.000 auf rund 66.000 Tokens je Schritt.
+
+31
+00:02:00.680 --> 00:02:01.520
+Ein Viertel weniger.
+
+32
+00:02:02.660 --> 00:02:04.140
+Bei jedem einzelnen Schritt.
+
+33
+00:02:05.320 --> 00:02:09.180
+Wie viel es bei dir bringt, misst tokenspAIre selbst, bevor es etwas ändert.
+
+34
+00:02:12.180 --> 00:02:17.960
+Es läuft nur auf deinem Rechner, öffnet selbst keine Netzverbindung und sendet keine Daten nach Hause.
+
+35
+00:02:18.980 --> 00:02:22.700
+Aus deinen Protokollen liest es nur Zahlen, nie deine Gespräche.
+
+36
+00:02:24.100 --> 00:02:30.240
+Geprüft auf Windows, macOS und Linux mit einer unabhängigen Code-Durchsicht und mit SonarCloud.
+
+37
+00:02:32.720 --> 00:02:36.200
+Installiert ist es mit zwei Befehlen als Plugin für Claude Code.
+
+38
+00:02:37.240 --> 00:02:41.960
+Oder du sagst Claude einfach, es soll tokenspAIre nach der Anleitung selbst einrichten.
+
+39
+00:02:41.960 --> 00:02:47.960
+Die Ausgaben gibt es auf Deutsch und auf Englisch, dazu ein Handbuch als PDF.
+
+40
+00:02:50.160 --> 00:02:55.580
+Das ist tokenspAIre, kostenlos und frei unter der MIT-Lizenz.
+
+41
+00:02:56.820 --> 00:03:00.180
+Auf GitHub unter backsAIde/tokenspAIre.
