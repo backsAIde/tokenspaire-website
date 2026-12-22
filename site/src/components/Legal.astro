@@ -1,0 +1,27 @@
+---
+// Imprint or privacy page: a title, an optional translation notice, the sections from i18n.ts.
+import Base from '../layouts/Base.astro';
+import { PAGES, brand, type Dict } from '../i18n';
+interface Props { t: Dict; kind: 'imprint' | 'privacy' }
+const { t, kind } = Astro.props;
+const page = kind === 'imprint' ? t.imprintPage : t.privacyPage;
+const notice = kind === 'imprint' ? t.legalNotice : t.privacyNotice;
+const title = `${page.title} · tokenspAIre`;
+const description = kind === 'imprint'
+  ? (t.lang === 'de' ? 'Impressum von tokenspaire.de: Anbieter, Kontakt und Verantwortlicher.' : 'Legal notice of tokenspaire.de: provider, contact and responsible person.')
+  : (t.lang === 'de' ? 'Datenschutzerklärung von tokenspaire.de: keine Cookies, kein Tracking, nur die Server-Protokolle des Hosters Codeberg (Deutschland).' : 'Privacy policy of tokenspaire.de: no cookies, no tracking, only the server logs of the host Codeberg (Germany).');
+---
+<Base t={t} title={title} description={description} alternates={PAGES[kind]}>
+  <article class="legal" aria-labelledby="legal-h">
+    <div class="wrap">
+      <h1 id="legal-h">{page.title}</h1>
+      {notice && <p class="legal__note" set:html={notice}></p>}
+      {page.sections.map((s) => (
+        <>
+          {s.h && <h2>{s.h}</h2>}
+          {s.p.map((p) => <p set:html={brand(p)}></p>)}
+        </>
+      ))}
+    </div>
+  </article>
+</Base>

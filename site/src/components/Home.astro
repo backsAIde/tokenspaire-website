@@ -1,0 +1,285 @@
+---
+// The home page in one language. The terminal views are recreated in HTML from the author's measurements
+// (paket/inhalt/ERGEBNISSE.md, README.md); the two videos are the real recordings, self-hosted.
+import { REPO, SETUP_URL, CMD_ADD, CMD_INSTALL, CMD_INSIDE, brand, type Dict } from '../i18n';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const fmt = (n: number) => n.toLocaleString(t.locale);
+
+// each language plays its own recording (public/video/<name>-de|en.mp4, made by scripts/prepare-media.mjs)
+const video = (base: string) => ({ src: `/video/${base}-${t.lang}.mp4`, poster: `/video/${base}-${t.lang}.webp`, vtt: `/video/${base}-${t.lang}.vtt` });
+const intro = video('tokenspaire-intro');
+const restore = video('restore-test');
+
+const hero = t.hero;
+const total = 88582;
+const maxRun = Math.max(...t.proof.runs.map((r) => r.tokens));
+const handbookDe = '/handbuch/tokenspAIre-2.0.1-Handbuch.pdf';
+const handbookEn = '/handbuch/tokenspAIre-2.0.1-Handbook-EN.pdf';
+const ownFirst = t.lang === 'de' ? [[handbookDe, t.install.handbookDe, 'de'], [handbookEn, t.install.handbookEn, 'en']] : [[handbookEn, t.install.handbookEn, 'en'], [handbookDe, t.install.handbookDe, 'de']];
+---
+<section class="hero hero--split" data-enter aria-labelledby="hero-h">
+  <div class="wrap"><div class="hero-text grid hero__grid">
+    <div class="hero__text span-5">
+      <p class="hero__kicker">{hero.kicker}</p>
+      <h1 id="hero-h">{hero.h1}</h1>
+      <p class="hero__lead" set:html={brand(hero.lead)}></p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="#installieren">{hero.primary}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <a class="btn btn--secondary" href="#video">{hero.secondary}</a>
+      </div>
+      <dl class="hero-facts">
+        {hero.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </div>
+    <div class="hero__media span-6 start-7">
+      <div class="term term--hero" role="img" aria-label={hero.windowLabel}>
+        <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>{hero.windowTitle}</span></div>
+        <div class="term__body" aria-hidden="true" translate="no">
+          <p class="term__prompt"><span class="term__caret">&gt;</span> <span set:html={brand(hero.prompt)}></span></p>
+          <p class="term__head"><span>{hero.baseline}</span><b>{fmt(total)}</b></p>
+          <ul class="term__bars">
+            {hero.parts.map(([name, n]) => (
+              <li><span class="term__name">{name}</span><span class="term__num">~{fmt(n)}</span>
+                <svg class="term__bar-svg" viewBox="0 0 100 4" preserveAspectRatio="none"><rect width="100" height="4" rx="2" class="term__track"/><rect width={(n / 42600 * 100).toFixed(1)} height="4" rx="2" class="term__fill"/></svg></li>
+            ))}
+          </ul>
+          <p class="term__sub">{hero.proposals}</p>
+          <ul class="term__levers">
+            {hero.levers.map(([k, v]) => <li><span class="term__ok">✓</span><code translate="no">{k}</code><span>{v}</span></li>)}
+          </ul>
+          <p class="term__next">{hero.next}</p>
+        </div>
+      </div>
+      <div class="ly-float">
+        <div class="ly-float__row"><span class="ly-live">{hero.floatLabel}</span></div>
+        <div class="ly-float__title"><span class="num-old">{fmt(88582)}</span> → <span class="num-new">{fmt(66040)}</span></div>
+        <div class="ly-float__row"><span>{hero.floatNote}</span></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="section" id="video" aria-labelledby="video-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="video-h" set:html={brand(t.video.h2)}></h2>
+      <p set:html={brand(t.video.muted)}></p>
+    </div>
+    <div class="grid grid--top fill">
+      <div class="span-6 stack-5">
+        <p class="t-lead">{t.video.text}</p>
+        <div class="stack-2">
+          <p class="t-label muted">{t.video.chapters}</p>
+          <ul class="checks">{t.video.points.map((p) => <li>{p}</li>)}</ul>
+        </div>
+        <p class="t-small muted">{t.video.note}</p>
+      </div>
+      <div class="span-6 start-7">
+        <!-- self-hosted, nothing loads before play: no third-party player, no cookies, no autoplay -->
+        <video class="film" controls preload="none" playsinline poster={intro.poster} width="1280" height="720" aria-label={t.video.label} lang={t.lang}>
+          <source src={intro.src} type="video/mp4">
+          <track kind="captions" src={intro.vtt} srclang={t.lang} label={t.video.track} default>
+        </video>
+        <p class="film-note t-small muted">{t.video.voice}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="so-gehts" aria-labelledby="so-gehts-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="so-gehts-h">{t.how.h2} <span class="muted">{t.how.muted}</span></h2>
+    </div>
+    <div class="grid tools fill">
+      {t.how.tools.map((tool) => (
+        <article class="card card--open span-4">
+          <h3>{tool.title}</h3>
+          <p>{tool.text}</p>
+          <div class="panel">
+            <div class="mini-term" aria-hidden="true" translate="no">
+              {tool.lines.map((l, i) => <p class={i === 0 ? 'mini-term__cmd' : l.startsWith('✓') ? 'mini-term__ok' : l.startsWith('↺') ? 'mini-term__undo' : i === tool.lines.length - 1 ? 'mini-term__end' : ''} set:html={brand(l)}></p>)}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="helpers">
+      <h3>{t.how.helpersHead}</h3>
+      <ul class="grid helpers__list">
+        {t.how.helpers.map((r) => <li class="span-4"><code translate="no">{r.name}</code><span>{r.detail}</span></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="hebel" aria-labelledby="hebel-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="hebel-h">{t.how.leversH2} <span class="muted" set:html={brand(t.how.leversMuted)}></span></h2>
+    </div>
+    <div class="grid grid--top fill">
+      <div class="span-6 stack-4">
+        <ul class="rows">
+          {t.how.levers.map((r) => <li><span class="rows__name"><code translate="no">{r.name}</code></span><p>{r.detail}</p></li>)}
+        </ul>
+        <p class="t-small muted">{t.how.leversNote}</p>
+      </div>
+      <div class="span-6 start-7 code code--diff" role="img" aria-label={t.how.diffLabel}>
+        <div class="code__bar" aria-hidden="true"><span>{t.how.diffTitle}</span></div>
+        <div class="code__out" aria-hidden="true" translate="no">
+          {t.how.diff.map((l, i) => <p class={l.startsWith('+') ? 'diff__add' : i === t.how.diff.length - 1 ? 'diff__end' : 'diff__file'}>{l}</p>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section ground-surface" id="sicherheit" aria-labelledby="sicherheit-h" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="sicherheit-h">{t.safety.h2}</h2>
+    </div>
+    <div class="grid grid--top fill">
+      <ul class="checks checks--big span-6">
+        {t.safety.checks.map((c) => <li><span set:html={brand(c).replace(/(settings\.json|\.claude\.json|CLAUDE\.md|~\/\.tokenspaire\/sicherungen\/)/g, '<code translate="no">$1</code>')}></span></li>)}
+      </ul>
+      <div class="inv span-6 start-7">
+        <div>
+          <table class="inv__table">
+            <caption class="inv__title">{t.safety.panelTitle}</caption>
+            <thead><tr><th scope="col">{t.safety.file}</th><th scope="col">{t.safety.sum}</th><th scope="col"><span class="sr-only">{t.safety.state}</span></th></tr></thead>
+            <tbody>
+              <tr><td><code translate="no">CLAUDE.md</code></td><td><code translate="no">aa2abd0cdf04</code></td><td class="inv__ok">✓ {t.safety.ok}</td></tr>
+              <tr><td><code translate="no">settings.json</code></td><td><code translate="no">f02fbb461561</code></td><td class="inv__ok">✓ {t.safety.ok}</td></tr>
+              <tr><td><code translate="no">.claude.json</code></td><td><code translate="no">sha256</code></td><td class="inv__ok">✓ {t.safety.ok}</td></tr>
+            </tbody>
+          </table>
+          <div class="inv__stop"><b>{t.safety.stopTitle}</b><span>{t.safety.stopText}</span></div>
+          <p class="inv__backups"><span>{t.safety.backups}</span><span class="inv__dots" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i class={i === 0 ? 'is-new' : ''}></i>)}</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="beweis" aria-labelledby="beweis-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="beweis-h"><span set:html={brand(t.proof.h2)}></span> <span class="muted">{t.proof.muted}</span></h2>
+    </div>
+    <div class="grid grid--top fill">
+      <div class="span-6 stack-4">
+        <p class="t-label muted">{t.proof.promptHead}</p>
+        <div class="prompt"><blockquote lang="de"><p>{t.proof.prompt}</p></blockquote></div>
+        {t.proof.promptTranslation && <p class="t-small muted">{t.proof.promptTranslation}</p>}
+        <p class="t-small muted">{t.proof.setup}</p>
+        <div class="stack-2 honest">
+          <p class="t-label muted">{t.proof.honestHead}</p>
+          {t.proof.honest.map((p) => <p class="t-small" set:html={brand(p)}></p>)}
+        </div>
+      </div>
+      <div class="span-6 start-7">
+        <video class="film" controls preload="none" playsinline poster={restore.poster} width="1280" height="720" aria-label={t.proof.videoLabel} lang={t.lang}>
+          <source src={restore.src} type="video/mp4">
+          <track kind="captions" src={restore.vtt} srclang={t.lang} label={t.video.track} default>
+        </video>
+        <p class="film-note t-small muted">{t.video.voice}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section ground-surface" id="laeufe" aria-labelledby="laeufe-h">
+  <div class="wrap">
+    <div class="section-head runs-head">
+      <div><h2 id="laeufe-h" set:html={brand(t.proof.runsH2)}></h2><p>{t.proof.runsHead}</p></div>
+      <p class="runs-head__stat"><span class="runs-head__num">{t.proof.runs[1].delta}</span><span class="runs-head__label" set:html={brand(t.proof.runsStat)}></span></p>
+    </div>
+    <div class="fill stack-6">
+      <div class="grid runs">
+        {t.proof.runs.map((r) => (
+          <article class={'card run run--' + r.tone + ' span-3'}>
+            <div class="run__top">
+              <span class="run__letter" aria-hidden="true">{r.letter}</span>
+              <img class="run__smiley" src={'/img/smiley/' + r.key + '.svg'} alt={t.lang === 'de' ? `Das Smiley aus Lauf ${r.letter}` : `The smiley from run ${r.letter}`} width="72" height="72" loading="lazy">
+            </div>
+            <h3 class="run__title"><span class="sr-only">{r.letter}: </span>{r.title}</h3>
+            <p class="t-small muted run__sub">{r.sub}</p>
+            <p class="run__tokens"><span class="t-stat">{fmt(r.tokens)}</span> <span class="muted t-small">{t.proof.tokensUnit}</span></p>
+            <svg class="run__bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" rx="3" class="run__track"/><rect width={(r.tokens / maxRun * 100).toFixed(1)} height="6" rx="3" class="run__fill"/></svg>
+            <p class="run__meta"><span>{r.usd}</span><span class="run__delta">{r.delta}</span></p>
+            <a class="link run__link" href={'/img/smiley/' + r.key + '.svg'} type="image/svg+xml">{t.lang === 'de' ? 'SVG öffnen' : 'Open SVG'}<span class="sr-only">{t.lang === 'de' ? `, Smiley aus Lauf ${r.letter}` : `, smiley from run ${r.letter}`}</span></a>
+          </article>
+        ))}
+      </div>
+      <div class="restored-row">
+        <p class="restored"><span class="restored__mark" aria-hidden="true">✓</span><span>{t.proof.restored}</span></p>
+        <a class="btn btn--primary" href="#installieren">{t.proof.runsAction}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="installieren" aria-labelledby="installieren-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="installieren-h">{t.install.h2} <span class="muted">{t.install.muted}</span></h2>
+    </div>
+    <div class="grid grid--top fill">
+      <div class="span-6 stack-5">
+        <p set:html={brand(t.install.then.replace(/„tokenspAIre: analyse“|“tokenspAIre: analyse”/, (m) => `<code class="inline-code">${m.slice(1, -1)}</code>`))}></p>
+        <div class="stack-2">
+          <h3>{t.install.reqHead}</h3>
+          <ul class="rows rows--spec">{t.install.reqs.map((r) => <li><span class="rows__name">{r.name}</span><span class="rows__value">{r.detail}</span></li>)}</ul>
+        </div>
+        <div class="stack-2">
+          <h3>{t.install.claudeHead}</h3>
+          <p set:html={brand(t.install.claudeText)}></p>
+          <p class="link-row"><a class="link" href={SETUP_URL}>SETUP.md</a><a class="link" href={REPO + '#readme'}>README</a></p>
+          <p class="t-small muted">{t.install.manual}</p>
+        </div>
+        <div class="stack-2">
+          <h3>{t.install.handbook}</h3>
+          <p class="link-row">{ownFirst.map(([href, label, l]) => <a class="link" href={href} hreflang={l} type="application/pdf">{label}</a>)}</p>
+        </div>
+      </div>
+      <div class="span-6 start-7 code">
+        <div class="code__bar"><span>{t.install.terminal}</span>
+          <button class="code__copy" type="button" data-copy="#cmd-plugin" data-done={t.install.copied} hidden><span data-copy-label aria-live="polite">{t.install.copy}</span></button>
+        </div>
+        <pre translate="no" class="code__body"><code id="cmd-plugin" translate="no">{CMD_ADD + '\n' + CMD_INSTALL}</code></pre>
+        <pre translate="no" class="code__body code__body--alt"><code translate="no"><span class="code__note">{t.install.inside}</span>{'\n' + CMD_INSIDE}</code></pre>
+        <div class="code__out" role="img" aria-label={t.install.outLabel}>
+          <div aria-hidden="true">
+            {t.install.out.map((l) => <p class={l.startsWith('✓') ? 'mini-term__ok' : l.startsWith('>') ? 'code__prompt' : ''} set:html={brand(l)}></p>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="faq-h" set:html={brand(t.faq.h2)}></h2>
+    </div>
+    <div class="grid grid--top fill">
+      <div class="faq span-6">
+        {t.faq.items.slice(0, 3).map((f) => <div class="faq__item"><h3 set:html={brand(f.q)}></h3><p set:html={brand(f.a)}></p></div>)}
+      </div>
+      <div class="span-6 start-7 stack-6">
+        <div class="faq">
+          {t.faq.items.slice(3).map((f) => <div class="faq__item"><h3 set:html={brand(f.q)}></h3><p set:html={brand(f.a)}></p></div>)}
+        </div>
+        <div class="ask">
+        <svg class="ask__mark" viewBox="0 0 16 16" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <p>{t.faq.more}</p>
+        <a class="btn btn--secondary" href={REPO + '/issues'}>{t.faq.moreLink}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

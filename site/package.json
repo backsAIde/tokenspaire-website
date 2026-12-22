@@ -1,0 +1,21 @@
+{
+  "name": "tokenspaire-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:links": "node scripts/check-links.mjs",
+    "serve:csp": "node scripts/serve-csp.mjs",
+    "check:self": "node scripts/self-check.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/urbanist": "^5.3.1",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

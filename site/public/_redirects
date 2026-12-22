@@ -1,0 +1,4 @@
+# All other host names go to the canonical address https://tokenspaire.de/
+//www.tokenspaire.de/*  https://tokenspaire.de/:splat  301!
+//tokenspaire.com/*  https://tokenspaire.de/:splat  301!
+//www.tokenspaire.com/*  https://tokenspaire.de/:splat  301!

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="tokenspAIre">
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="90" y1="150" x2="430" y2="380"><stop offset="0" stop-color="#22D3EE"/><stop offset="0.35" stop-color="#818CF8"/><stop offset="0.68" stop-color="#A855F7"/><stop offset="1" stop-color="#E046D9"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0820" stop-opacity="0"/><stop offset="1" stop-color="#0b0820" stop-opacity="1"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E046D9" stop-opacity=".45"/><stop offset="1" stop-color="#E046D9" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="256" cy="431" rx="150" ry="34" fill="url(#glow)"/>
+<polygon points="262.7,160.2 333.2,138.6 396.3,175.0 396.3,337.0 375.3,349.1 351.8,262.7" fill="url(#g)" stroke="url(#g)" stroke-width="36" stroke-linejoin="round"/>
+<polygon points="351.8,262.7 375.3,349.1 256.0,418.0 178.8,373.4 249.3,351.8" fill="url(#g)" stroke="url(#g)" stroke-width="36" stroke-linejoin="round"/>
+<polygon points="351.8,262.7 375.3,349.1 256.0,418.0 178.8,373.4 249.3,351.8" fill="url(#sh)" opacity="0.5" stroke-linejoin="round"/>
+<polygon points="249.3,351.8 178.8,373.4 115.7,337.0 115.7,175.0 136.7,162.8 160.2,249.3" fill="url(#g)" stroke="url(#g)" stroke-width="36" stroke-linejoin="round"/>
+<polygon points="249.3,351.8 178.8,373.4 115.7,337.0 115.7,175.0 136.7,162.8 160.2,249.3" fill="url(#sh)" opacity="0.12" stroke-linejoin="round"/>
+<polygon points="160.2,249.3 136.7,162.8 256.0,94.0 333.2,138.6 262.7,160.2" fill="url(#g)" stroke="url(#g)" stroke-width="36" stroke-linejoin="round"/>
+<polygon points="160.2,249.3 136.7,162.8 256.0,94.0 333.2,138.6 262.7,160.2" fill="url(#sh)" opacity="0.55" stroke-linejoin="round"/>
+<line x1="262.7" y1="160.2" x2="333.2" y2="138.6" stroke="#ffffff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+<line x1="351.8" y1="262.7" x2="375.3" y2="349.1" stroke="#ffffff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+<line x1="249.3" y1="351.8" x2="178.8" y2="373.4" stroke="#ffffff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+<line x1="160.2" y1="249.3" x2="136.7" y2="162.8" stroke="#ffffff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,21 @@
+---
+// One 404 page for both languages (Apache serves /404.html for every missing address): German first, English under it.
+import Base from '../layouts/Base.astro';
+import { DICTS, PAGES } from '../i18n';
+const de = DICTS.de, en = DICTS.en;
+---
+<Base t={de} title={`${de.notFound.title} · tokenspAIre`} description={`${de.notFound.text} Zur Startseite von tokenspAIre, dem Token-Sparer für Claude Code.`} alternates={PAGES.home} noindex>
+  <article class="legal notfound" aria-labelledby="nf-h">
+    <div class="wrap stack-5">
+      <p class="t-stat notfound__code" aria-hidden="true">404</p>
+      <h1 id="nf-h">{de.notFound.title}</h1>
+      <p>{de.notFound.text}</p>
+      <p><a class="btn btn--primary" href="/">{de.notFound.back}</a></p>
+      <div lang="en" class="stack-4 notfound__en">
+        <h2>{en.notFound.title}</h2>
+        <p>{en.notFound.text}</p>
+        <p><a class="link" href="/en/" hreflang="en">{en.notFound.back}</a></p>
+      </div>
+    </div>
+  </article>
+</Base>

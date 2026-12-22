@@ -1,0 +1,48 @@
+# Apache settings for IONOS web hosting (static site, built with Astro).
+# Redirect http and any other host name (www, tokenspaire.com, webspace-host) to https://tokenspaire.de (method from IONOS help).
+RewriteEngine On
+RewriteCond %{SERVER_PORT} !=443 [OR]
+RewriteCond %{HTTP_HOST} !^tokenspaire\.de$ [NC]
+RewriteRule ^(.*)$ https://tokenspaire.de/$1 [R=301,L]
+
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+Options -Indexes
+AddCharset utf-8 .txt .xml
+AddType image/webp .webp
+AddType text/vtt .vtt
+AddCharset utf-8 .vtt
+AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
+
+<IfModule mod_headers.c>
+  # Everything comes from this server. img-src data: is for the small SVG glyphs inside the design kit's CSS.
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 7 days"
+  ExpiresByType video/mp4 "access plus 7 days"
+  ExpiresByType font/woff2 "access plus 30 days"
+  ExpiresByType application/pdf "access plus 7 days"
+</IfModule>
+
+# Hidden files (.htaccess, ...) are never served (FilesMatch sees file names, so /.well-known/ stays reachable).
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+# Astro's hashed bundles never change under the same name (FilesMatch sees only file names, so match the path)
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/_astro/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>

@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.940
+Bevor tokenspAIre veröffentlicht wird, steht ein letzter Test an, die Rücksicherung.
+
+2
+00:00:05.840 --> 00:00:06.960
+Wir prüfen zwei Dinge.
+
+3
+00:00:07.800 --> 00:00:11.460
+Spart es wirklich und lässt sich alles sauber zurücknehmen.
+
+4
+00:00:12.700 --> 00:00:14.640
+Die Aufgabe ist in allen Läufen gleich.
+
+5
+00:00:15.260 --> 00:00:18.160
+Dabei soll Claude ein fröhliches Smiley als Bild zeichnen.
+
+6
+00:00:18.760 --> 00:00:20.440
+Das ist der Prompt Wort für Wort.
+
+7
+00:00:21.040 --> 00:00:23.940
+Gemessen wird jeder Lauf vom Start bis zum fertigen Bild.
+
+8
+00:00:26.100 --> 00:00:27.380
+Es gibt vier Läufe.
+
+9
+00:00:27.980 --> 00:00:30.860
+Lauf A im alten Stand ganz ohne Sparen.
+
+10
+00:00:31.640 --> 00:00:33.900
+Lauf B, nachdem tokenspAIre gespart hat.
+
+11
+00:00:34.380 --> 00:00:37.860
+Lauf C, nachdem tokenspAIre alles zurückgenommen hat.
+
+12
+00:00:38.580 --> 00:00:43.000
+Und Lauf D im heutigen Stand, so wie der Arbeitsplatz jetzt eingerichtet ist.
+
+13
+00:00:43.460 --> 00:00:47.300
+Im alten Stand kostete das Smiley rund 180.000 Tokens.
+
+14
+00:00:47.800 --> 00:00:51.540
+Nach dem Sparen waren es 135.000, ein Viertel weniger.
+
+15
+00:00:52.200 --> 00:00:55.780
+Nach dem Zurücknehmen waren es wieder fast 179.000.
+
+16
+00:00:55.780 --> 00:01:00.680
+Im heutigen Stand sind es nur noch 118.000, ein Drittel weniger als vorher.
+
+17
+00:01:02.520 --> 00:01:04.540
+Damit ist die Rücksicherung belegt.
+
+18
+00:01:05.100 --> 00:01:09.580
+Nach dem Zurücknehmen lag der Verbrauch nur ein halbes Prozent neben dem alten Stand.
+
+19
+00:01:10.140 --> 00:01:14.260
+Auch die Prüfsummen der Einstellungsdateien sind wieder genau dieselben wie vorher.
+
+20
+00:01:14.600 --> 00:01:17.280
+Und alle ausgeschalteten Konnektoren sind wieder da.
+
+21
+00:01:18.860 --> 00:01:20.940
+Und so sehen die vier Smileys aus.
+
+22
+00:01:21.520 --> 00:01:24.760
+Jedes Mal dieselbe Aufgabe, jedes Mal ein fertiges Bild.
+
+23
+00:01:24.760 --> 00:01:27.180
+Das Sparen hat die Arbeit nicht behindert.
+
+24
+00:01:29.620 --> 00:01:30.560
+Zur Ehrlichkeit.
+
+25
+00:01:31.260 --> 00:01:35.400
+Das sind einzelne Läufe, kleine Schwankungen durch den Zwischenspeicher sind normal.
+
+26
+00:01:36.220 --> 00:01:39.220
+Deshalb weichen auch die Kosten etwas von den Tokens ab.
+
+27
+00:01:39.840 --> 00:01:44.540
+Und tokenspAIre hat zwei Konnektoren weniger abgeschaltet als die Einrichtung von Hand.
+
+28
+00:01:45.200 --> 00:01:47.920
+Deshalb ist Lauf D noch sparsamer als Lauf B.
+
+29
+00:01:49.020 --> 00:01:50.420
+Rücksicherung bestanden.
+
+30
+00:01:51.300 --> 00:01:55.380
+tokenspAIre misst, spart und nimmt auf Wunsch alles wieder zurück.
