@@ -10,6 +10,8 @@ const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const PAKET = here('../../paket/');
 const PUB = here('../public/');
 const TMP = here('../.taste-skill/frames/');
+// ffmpeg by its full path, not looked up on PATH: set FFMPEG, or it is taken from the usual install folder
+const FFMPEG = process.env.FFMPEG || 'E:/ffmpeg/bin/ffmpeg.exe';
 mkdirSync(TMP, { recursive: true });
 for (const d of ['video', 'handbuch', 'img', 'img/smiley']) mkdirSync(PUB + d, { recursive: true });
 
@@ -39,7 +41,8 @@ for (const name of ['tokenspaire-intro-de', 'restore-test-de', 'tokenspaire-intr
   cpSync(vtt, PUB + `video/${name}.vtt`);
   const at = POSTER_AT[name.replace(/-(de|en)$/, '')];
   const tmp = TMP + `${name}.png`;
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', at, '-i', src, '-frames:v', '1', '-vf', 'scale=1280:-2', tmp]);
+  if (!existsSync(FFMPEG)) throw new Error('ffmpeg not found at ' + FFMPEG + ' (set FFMPEG to its full path)');
+  execFileSync(FFMPEG, ['-v', 'error', '-y', '-ss', at, '-i', src, '-frames:v', '1', '-vf', 'scale=1280:-2', tmp]);
   await sharp(tmp).webp({ quality: 80 }).toFile(PUB + `video/${name}.webp`);
   console.log('video + poster:', name);
 }
