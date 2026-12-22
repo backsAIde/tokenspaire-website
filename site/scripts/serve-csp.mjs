@@ -1,8 +1,8 @@
 // Serves dist/ on 127.0.0.1 with the same security headers as public/.htaccess, to test the
 // Content-Security-Policy in a real browser before uploading. Usage: node scripts/serve-csp.mjs [port]
 import { createServer } from 'node:http';
-import { readFileSync, existsSync, statSync } from 'node:fs';
-import { join, extname, normalize, relative, isAbsolute, sep } from 'node:path';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join, extname, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -17,22 +17,30 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
   '.mp4': 'video/mp4', '.vtt': 'text/vtt; charset=utf-8','.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
   '.webmanifest': 'application/manifest+json' };
 
+// every file and folder of dist/, read once at start: requests are looked up here, never on disk
+// (restart the server after a new build)
+const files = new Map();
+const dirs = new Map([['/', '/']]);
+(function walk(dir, base) {
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const key = base + e.name;
+    if (e.isDirectory()) { dirs.set(key + '/', key + '/'); walk(join(dir, e.name), key + '/'); }
+    else files.set(key, join(dir, e.name));
+  }
+})(root, '/');
+const notFound = files.get('/404.html');
+
 const port = Number(process.argv[2] || 4331);
 createServer((req, res) => {
-  const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  let f = normalize(join(root, p));
-  // only paths inside dist/ (a sibling folder like dist-old/ must not pass a plain prefix test)
-  const rel = relative(root, f);
-  if (rel.startsWith('..') || isAbsolute(rel)) { res.writeHead(403); return res.end(); }
+  const p = posix.normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname));
   // hidden files are refused, as on IONOS (FilesMatch "^\.")
-  if (/[\\/]\.[^\\/]+$/.test(f)) { f = join(root, '404.html'); res.writeHead(403, { ...headers, 'Content-Type': types['.html'] }); return res.end(readFileSync(f)); }
-  if (existsSync(f) && statSync(f).isDirectory()) {
-    // redirect target built from the checked path inside dist/, never from the raw request
-    if (!p.endsWith('/')) { res.writeHead(301, { Location: '/' + rel.split(sep).join('/') + '/' }); return res.end(); }
-    f = join(f, 'index.html');
-  }
-  const ok = existsSync(f);
-  if (!ok) f = join(root, '404.html');
+  if (/\/\.[^/]+$/.test(p)) { res.writeHead(403, { ...headers, 'Content-Type': types['.html'] }); return res.end(readFileSync(notFound)); }
+  // a folder without trailing slash: redirect to the stored folder name, never to the raw request
+  const dir = dirs.get(p + '/');
+  if (dir) { res.writeHead(301, { Location: dir }); return res.end(); }
+  const known = files.get(dirs.has(p) ? p + 'index.html' : p);
+  const ok = Boolean(known);
+  const f = known || notFound;
   const body = readFileSync(f);
   const type = { ...headers, 'Content-Type': types[extname(f)] || 'application/octet-stream', 'Accept-Ranges': 'bytes' };
   // byte ranges, as Apache serves them, so the video can seek
