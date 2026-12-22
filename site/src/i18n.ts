@@ -10,7 +10,7 @@ export const RELEASES = 'https://github.com/backsAIde/tokenspAIre/releases';
 export const LICENSE_URL = 'https://github.com/backsAIde/tokenspAIre/blob/main/LICENSE';
 export const SETUP_URL = 'https://github.com/backsAIde/tokenspAIre/blob/main/SETUP.md';
 export const BACKSAIDE = 'https://backsaide.de';
-export const VERSION = '2.0.1';
+export const VERSION = '2.0.2';
 export const MAIL = 'info@backsaide.de';
 export const SECURITY_MAIL = 'sicherheit@backsaide.de';
 export const PHONE = '+49 7273 7889286';
@@ -186,7 +186,7 @@ const de: Dict = {
     manualHead: 'Von Hand', manual: 'Repository klonen und mit claude mcp add als Server eintragen; die Schritte stehen in der README.',
     handbook: 'Handbuch zum Plugin als PDF', handbookDe: 'Deutsch (PDF, 668 KB)', handbookEn: 'Englisch (PDF, 647 KB)',
     outLabel: 'Nachgebaute Ansicht: die Ausgabe nach der Installation und die erste Analyse, die nichts ändert.',
-    out: ['✓ Marktplatz backsAIde/tokenspAIre hinzugefügt', '✓ Plugin tokenspaire 2.0.1 installiert', '> tokenspAIre: analyse', 'Grundlast       88.582 Tokens', '4 Vorschläge', 'Geändert: nichts'],
+    out: ['✓ Marktplatz backsAIde/tokenspAIre hinzugefügt', '✓ Plugin tokenspaire 2.0.2 installiert', '> tokenspAIre: analyse', 'Grundlast       88.582 Tokens', '4 Vorschläge', 'Geändert: nichts'],
   },
   faq: {
     h2: 'Fragen zu tokenspAIre.',
@@ -200,7 +200,7 @@ const de: Dict = {
     ],
     more: 'Deine Frage ist nicht dabei? Stell sie auf GitHub als Issue.', moreLink: 'Frage auf GitHub stellen',
   },
-  close: { h2: 'tokenspAIre auf GitHub holen', line: 'Version 2.0.1 vom 22. Dezember 2026, MIT-Lizenz, Handbuch auf Deutsch und Englisch.', button: 'Auf GitHub ansehen' },
+  close: { h2: 'tokenspAIre auf GitHub holen', line: 'Version 2.0.2 vom 22. Dezember 2026, MIT-Lizenz, Handbuch auf Deutsch und Englisch. Hat dir tokenspAIre geholfen? Ein Stern auf GitHub hilft anderen, es zu finden.', button: 'Auf GitHub ansehen' },
   footer: {
     lede: 'Misst und senkt den Token-Verbrauch von Claude Code. Nichts wird gelöscht.',
     product: 'Produkt', more: 'Mehr', project: 'Projekt', github: 'Quellcode auf GitHub', license: 'MIT-Lizenz',
@@ -375,7 +375,7 @@ const en: Dict = {
     manualHead: 'By hand', manual: 'Clone the repository and register it with claude mcp add; the steps are in the README.',
     handbook: 'The plugin manual as PDF', handbookDe: 'German (PDF, 668 KB)', handbookEn: 'English (PDF, 647 KB)',
     outLabel: 'Recreated view: the output after installing, and the first analysis, which changes nothing.',
-    out: ['✓ marketplace backsAIde/tokenspAIre added', '✓ plugin tokenspaire 2.0.1 installed', '> tokenspAIre: analyse', 'baseline        88,582 tokens', '4 proposals', 'changed: nothing'],
+    out: ['✓ marketplace backsAIde/tokenspAIre added', '✓ plugin tokenspaire 2.0.2 installed', '> tokenspAIre: analyse', 'baseline        88,582 tokens', '4 proposals', 'changed: nothing'],
   },
   faq: {
     h2: 'Questions about tokenspAIre.',
@@ -389,7 +389,7 @@ const en: Dict = {
     ],
     more: 'Didn’t find your question? Ask it on GitHub as an issue.', moreLink: 'Ask on GitHub',
   },
-  close: { h2: 'Get tokenspAIre on GitHub', line: 'Version 2.0.1 of 22 December 2026, MIT licence, manual in English and German.', button: 'View on GitHub' },
+  close: { h2: 'Get tokenspAIre on GitHub', line: 'Version 2.0.2 of 22 December 2026, MIT licence, manual in English and German. Did tokenspAIre help you? A star on GitHub helps others find it.', button: 'View on GitHub' },
   footer: {
     lede: 'Measures and cuts the token usage of Claude Code. Nothing gets deleted.',
     product: 'Product', more: 'More', project: 'Project', github: 'Source code on GitHub', license: 'MIT licence',
